@@ -26,8 +26,8 @@
 		FDD05195309E15C500F824E9 /* YS Display-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDD05194309E15C500F824E9 /* YS Display-Bold.ttf */; };
 		FDD05197309E15DF00F824E9 /* YS Display-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = FDD05196309E15DF00F824E9 /* YS Display-Medium.ttf */; };
 		FDF3DF2330B9C82D00E0D14E /* QuestionFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF3DF2230B9C82D00E0D14E /* QuestionFactory.swift */; };
-		FDF3DF2530B9ED7A00E0D14E /* QuizStepViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF3DF2430B9ED7A00E0D14E /* QuizStepViewModel.swift */; };
-		FDF3DF2730B9EDAC00E0D14E /* QuizResultsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF3DF2630B9EDAC00E0D14E /* QuizResultsViewModel.swift */; };
+		FDF3DF2530B9ED7A00E0D14E /* QuizStepModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF3DF2430B9ED7A00E0D14E /* QuizStepModel.swift */; };
+		FDF3DF2730B9EDAC00E0D14E /* QuizResultsModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF3DF2630B9EDAC00E0D14E /* QuizResultsModel.swift */; };
 		FDF3DF2930B9EDCA00E0D14E /* QuizQuestion.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDF3DF2830B9EDCA00E0D14E /* QuizQuestion.swift */; };
 /* End PBXBuildFile section */
 
@@ -53,8 +53,8 @@
 		FDD05194309E15C500F824E9 /* YS Display-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Bold.ttf"; sourceTree = "<group>"; };
 		FDD05196309E15DF00F824E9 /* YS Display-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "YS Display-Medium.ttf"; sourceTree = "<group>"; };
 		FDF3DF2230B9C82D00E0D14E /* QuestionFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuestionFactory.swift; sourceTree = "<group>"; };
-		FDF3DF2430B9ED7A00E0D14E /* QuizStepViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizStepViewModel.swift; sourceTree = "<group>"; };
-		FDF3DF2630B9EDAC00E0D14E /* QuizResultsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizResultsViewModel.swift; sourceTree = "<group>"; };
+		FDF3DF2430B9ED7A00E0D14E /* QuizStepModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizStepModel.swift; sourceTree = "<group>"; };
+		FDF3DF2630B9EDAC00E0D14E /* QuizResultsModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizResultsModel.swift; sourceTree = "<group>"; };
 		FDF3DF2830B9EDCA00E0D14E /* QuizQuestion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QuizQuestion.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -72,8 +72,8 @@
 		611342392B701CF6003FC2A4 /* Models */ = {
 			isa = PBXGroup;
 			children = (
-				FDF3DF2430B9ED7A00E0D14E /* QuizStepViewModel.swift */,
-				FDF3DF2630B9EDAC00E0D14E /* QuizResultsViewModel.swift */,
+				FDF3DF2430B9ED7A00E0D14E /* QuizStepModel.swift */,
+				FDF3DF2630B9EDAC00E0D14E /* QuizResultsModel.swift */,
 				FDF3DF2830B9EDCA00E0D14E /* QuizQuestion.swift */,
 				FD190B9830BF26EF00C1ACB1 /* AlertModel.swift */,
 				FD713E9630C448A200C4A6D8 /* GameResult.swift */,
@@ -245,13 +245,13 @@
 				FD225B4830BC30F3005AC2A0 /* QuestionFactoryProtocol.swift in Sources */,
 				FD39F2C330BDC47F002549DD /* QuestionFactoryDelegate.swift in Sources */,
 				AD1ABAB62831907B00B3E448 /* MovieQuizViewController.swift in Sources */,
-				FDF3DF2530B9ED7A00E0D14E /* QuizStepViewModel.swift in Sources */,
+				FDF3DF2530B9ED7A00E0D14E /* QuizStepModel.swift in Sources */,
 				FDF3DF2930B9EDCA00E0D14E /* QuizQuestion.swift in Sources */,
 				FD713E9530C4384400C4A6D8 /* StatisticServiceProtocol.swift in Sources */,
 				FDF3DF2330B9C82D00E0D14E /* QuestionFactory.swift in Sources */,
 				AD77F5742857F8810062FB14 /* Date+Extensions.swift in Sources */,
 				AD1ABAB22831907B00B3E448 /* AppDelegate.swift in Sources */,
-				FDF3DF2730B9EDAC00E0D14E /* QuizResultsViewModel.swift in Sources */,
+				FDF3DF2730B9EDAC00E0D14E /* QuizResultsModel.swift in Sources */,
 				AD1ABAB42831907B00B3E448 /* SceneDelegate.swift in Sources */,
 				FD713E9930C44EF200C4A6D8 /* StatisticService.swift in Sources */,
 			);
