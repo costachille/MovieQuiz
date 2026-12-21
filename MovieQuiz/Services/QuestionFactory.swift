@@ -74,6 +74,16 @@ final class QuestionFactory: QuestionFactoryProtocol {
                 guard let self = self else { return }
                 switch result {
                 case .success(let mostPopularMovies):
+                    guard !mostPopularMovies.items.isEmpty else {
+                        let error = NSError( domain: "QuestionFactory", code: 1, userInfo: [NSLocalizedDescriptionKey: "Список фильмов пуст"]
+                        )
+                        DispatchQueue.main.async { [weak self] in
+                            self?.delegate?.didFailToLoadData(with: error)
+                        }
+                        
+                        return
+                    }
+                    
                     self.movies = mostPopularMovies.items
                     self.delegate?.didLoadDataFromServer()
                 case .failure(let error):
@@ -86,22 +96,37 @@ final class QuestionFactory: QuestionFactoryProtocol {
     func requestNextQuestion() {
         DispatchQueue.global().async { [weak self] in
             guard let self = self else { return }
+            
             let index = (0..<self.movies.count).randomElement() ?? 0
             
             guard let movie = self.movies[safe: index] else { return }
             
+            guard let imageURL = movie.resizedImageURL else {
+                DispatchQueue.main.async { [weak self] in
+                    self?.delegate?.didFailToLoadData(with: NSError(
+                        domain: "QuestionFactory",
+                        code: 2,
+                        userInfo: [NSLocalizedDescriptionKey: "У фильма \(movie.title) нет картинки"]
+                    ))
+                }
+                
+                return
+            }
+            
             var imageData = Data()
             
             do {
-                imageData = try Data(contentsOf: movie.resizedImageURL)
+                imageData = try Data(contentsOf: imageURL)
             } catch {
-                print("Failed to load image")
+                DispatchQueue.main.async { [weak self] in
+                    self?.delegate?.didFailToLoadData(with: error)
+                }
+                
+                return
             }
             
-            let rating = Float(movie.rating) ?? 0
-            
             let text = "Рейтинг этого фильма больше, чем 7?"
-            let correctAnswer = rating > 7
+            let correctAnswer = (movie.rating ?? 0) > 7
             
             let question = QuizQuestion(imageName: imageData,
                                         text: text,

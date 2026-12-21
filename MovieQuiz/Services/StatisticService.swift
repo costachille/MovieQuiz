@@ -74,7 +74,10 @@ final class StatisticService: StatisticServiceProtocol {
         totalQuestionsAsked += amount
         
         let game = GameResult(correct: count, total: amount, date: Date())
-        if game.isBetterThan(bestGame) {
+        
+        let hasRecord = storage.object(forKey: Keys.bestGameDate.rawValue) != nil
+        
+        if !hasRecord || game.isBetterThan(bestGame) {
             bestGame = game
         }
     }
