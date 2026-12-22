@@ -18,12 +18,16 @@ final class MovieQuizViewController: UIViewController {
     @IBOutlet private weak var counterLabel: UILabel!
     @IBOutlet private weak var yesButton: UIButton!
     @IBOutlet private weak var noButton: UIButton!
+    @IBOutlet private weak var activityIndicator: UIActivityIndicatorView!
     
     // MARK: - Private Properties
     
     private var currentQuestionIndex = 0
     private var correctAnswers = 0
-    private var questionFactory: QuestionFactoryProtocol? = QuestionFactory()
+    private lazy var questionFactory: QuestionFactoryProtocol = QuestionFactory(
+        moviesLoader: MoviesLoader(),
+        delegate: self
+    )
     private var currentQuestion: QuizQuestion?
     private var alertPresenter = ResultAlertPresenter()
     private var statisticService: StatisticServiceProtocol = StatisticService()
@@ -34,9 +38,8 @@ final class MovieQuizViewController: UIViewController {
         super.viewDidLoad()
         
         setupUI()
-        setupQuestionFactory()
-        
-        statisticService = StatisticService()
+        showLoadingIndicator()
+        questionFactory.loadData()
     }
     
     // MARK: - IBActions
@@ -56,14 +59,6 @@ final class MovieQuizViewController: UIViewController {
         imageView.layer.cornerRadius = Constants.imageCornerRadius
     }
     
-    private func setupQuestionFactory() {
-        let questionFactory = QuestionFactory()
-        questionFactory.setup(delegate: self)
-        
-        self.questionFactory = questionFactory
-        questionFactory.requestNextQuestion()
-    }
-    
     private func handleAnswer(_ answer: Bool) {
         guard let currentQuestion else {
             return
@@ -76,7 +71,7 @@ final class MovieQuizViewController: UIViewController {
     
     private func convert(model: QuizQuestion) -> QuizStepModel {
         QuizStepModel(
-            image: UIImage(named: model.imageName) ?? UIImage(),
+            image: UIImage(data: model.imageName) ?? UIImage(),
             question: model.text,
             questionNumber: "\(currentQuestionIndex + 1)/\(Constants.questionsAmount)"
         )
@@ -93,8 +88,7 @@ final class MovieQuizViewController: UIViewController {
         textLabel.text = step.question
         counterLabel.text = step.questionNumber
         
-        noButton.isEnabled = true
-        yesButton.isEnabled = true
+        setAnswerButtonsEnabled(true)
     }
     
     
@@ -103,8 +97,7 @@ final class MovieQuizViewController: UIViewController {
             correctAnswers += 1
         }
         
-        noButton.isEnabled = false
-        yesButton.isEnabled = false
+        setAnswerButtonsEnabled(false)
         
         imageView.layer.borderWidth = Constants.imageBorderWidth
         imageView.layer.borderColor = isCorrect ? UIColor.ypGreen.cgColor : UIColor.ypRed.cgColor
@@ -141,7 +134,8 @@ final class MovieQuizViewController: UIViewController {
     private func restartGame() {
         currentQuestionIndex = 0
         correctAnswers = 0
-        questionFactory?.requestNextQuestion()
+        
+        questionFactory.requestNextQuestion()
     }
     
     private func showNextQuestionOrResults() {
@@ -158,8 +152,36 @@ final class MovieQuizViewController: UIViewController {
             show(quiz: viewModel)
         } else {
             currentQuestionIndex += 1
-            questionFactory?.requestNextQuestion()
+            
+            questionFactory.requestNextQuestion()
         }
+    }
+    
+    private func showLoadingIndicator() {
+        activityIndicator.isHidden = false
+        activityIndicator.startAnimating()
+    }
+    
+    private func hideLoadingIndicator() {
+        activityIndicator.isHidden = true
+        activityIndicator.stopAnimating()
+    }
+    
+    private func showNetworkError(message: String) {
+        hideLoadingIndicator()
+        
+        let model = AlertModel(title: "Ошибка", message: message, buttonText: "Попробовать ещё раз") { [weak self] in
+            guard let self = self else { return }
+            
+            self.currentQuestionIndex = 0
+            self.correctAnswers = 0
+            self.currentQuestion = nil
+            
+            self.showLoadingIndicator()
+            self.questionFactory.loadData()
+        }
+        
+        alertPresenter.show(in: self, model: model)
     }
 }
 
@@ -168,7 +190,8 @@ final class MovieQuizViewController: UIViewController {
 extension MovieQuizViewController: QuestionFactoryDelegate {
     
     func didReceiveNextQuestion(question: QuizQuestion?) {
-        guard let question = question else {
+        guard let question else {
+            questionFactory.requestNextQuestion()
             return
         }
         
@@ -178,5 +201,15 @@ extension MovieQuizViewController: QuestionFactoryDelegate {
         DispatchQueue.main.async { [weak self] in
             self?.show(quiz: viewModel)
         }
+    }
+    
+    func didLoadDataFromServer() {
+        hideLoadingIndicator()
+        
+        questionFactory.requestNextQuestion()
+    }
+
+    func didFailToLoadData(with error: Error) {
+        showNetworkError(message: error.localizedDescription)
     }
 }
