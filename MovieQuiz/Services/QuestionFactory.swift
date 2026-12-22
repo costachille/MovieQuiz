@@ -125,8 +125,20 @@ final class QuestionFactory: QuestionFactoryProtocol {
                 return
             }
             
-            let text = "Рейтинг этого фильма больше, чем 7?"
-            let correctAnswer = (movie.rating ?? 0) > 7
+            let rating = movie.rating ?? 0
+            
+            let thresholds: [Double] = [5, 6, 6.5, 7, 7.5, 8]
+            let threshold = thresholds.randomElement() ?? 7
+            let isMore = Bool.random()
+            
+            let comparison = isMore ? "больше" : "меньше"
+            
+            let thresholdText = threshold.truncatingRemainder(dividingBy: 1) == 0
+                ? String(Int(threshold))
+                : String(threshold)
+            
+            let text = "Рейтинг этого фильма \(comparison), чем \(thresholdText)?"
+            let correctAnswer = isMore ? rating > threshold : rating < threshold
             
             let question = QuizQuestion(imageName: imageData,
                                         text: text,
